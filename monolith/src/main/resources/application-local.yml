@@ -1,0 +1,19 @@
+# ---------------------------------------------------------------------------
+# Perfil LOCAL del monolito, para poder compararlo con los microservicios
+# sin necesidad de Docker.
+#
+#   ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+#
+# El monolito no usa Flyway (era parte del problema: el esquema se creaba
+# a mano), asi que aqui el schema.sql cumple ese papel.
+# ---------------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:h2:mem:logistica;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
