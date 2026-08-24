@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# Perfil LOCAL de transport-service: sin Docker, sin PostgreSQL, sin Kafka.
+#
+#   ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+#
+# Kafka se sustituye por una llamada HTTP directa a delivery-service.
+# Es exactamente el mismo puerto (EventoPublicador) con otro adaptador:
+# el caso de uso no cambia ni una linea.
+#
+# Nota honesta: con HTTP se pierde el desacoplamiento real. Si delivery
+# esta caido, el registro de la guia falla. Con Kafka no. Por eso el perfil
+# de produccion sigue siendo el de eventos.
+# ---------------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:h2:mem:transporte;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  flyway:
+    enabled: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+
+app:
+  delivery:
+    url: ${DELIVERY_URL:http://localhost:8082}
